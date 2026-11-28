@@ -285,6 +285,12 @@ async function semRolagem(page, w, rot) { const l = await page.evaluate(() => do
   await p2.page.click('#etapas button[data-etapa="4"]');
   await p2.page.click('#lista-pecas .peca >> nth=1');
   await espera(p2.page, () => S === PJ.pecas[1] && !!S.pos && document.getElementById('dim').textContent !== '—', null, 30000, 'abrir peça reaberta');
+  // Parâmetro de uma peça reaberta precisa recompilar (bug visto em 28/11)
+  const antes = await p2.page.evaluate(() => ({ vol: S.analise.vol, p: lerParams(S.codigo).find((q) => q.tipo === 'num') }));
+  const novo = Math.min(antes.p.max, antes.p.valor + Math.max(5 * antes.p.passo, (antes.p.max - antes.p.min) / 4));
+  await p2.page.fill('#p_' + antes.p.nome, String(novo));
+  await p2.page.dispatchEvent('#p_' + antes.p.nome, 'change');
+  await espera(p2.page, (v) => S.compiledCode === S.codigo && Math.abs(S.analise.vol - v) > 1, antes.vol, 30000, 'parâmetro da peça reaberta recompila');
   await p2.page.locator('#lista-pecas .peca >> nth=1').locator('button:has-text("Voltar à base")').click();
   await espera(p2.page, () => PJ.pecas[1].estado === 'base' && !/raio/.test(PJ.pecas[1].codigo) && S.compiledCode === S.codigo, null, 30000, 'voltar à base');
   confere(await p2.page.evaluate(() => !document.getElementById('btn-acabamento').disabled), '“Voltar à base” libera o acabamento de novo');
