@@ -1,10 +1,10 @@
-<title>Modelador V3 SE</title>
+<title>Modelador U1</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Irmão do Fatiador V3 SE: bancada de oficina, grafite azulado e laranja de sinalização.
+/* Modelador para a Snapmaker U1: bancada de oficina, grafite azulado e laranja de sinalização.
    Layout: prévia 3D fixa à esquerda com as conferências embaixo; etapas numeradas à direita (uma coluna no celular). */
 :root {
   --bg: #eef1f4;
@@ -323,7 +323,7 @@ details > *:not(summary) { margin-top: 10px; }
 </style>
 
 <header class="bar">
-  <button class="brand" id="brand" title="Voltar ao início"><strong>Modelador V3 SE</strong><span id="brand-sub">ideias e peças para imprimir</span></button>
+  <button class="brand" id="brand" title="Voltar ao início"><strong>Modelador U1</strong><span id="brand-sub">ideias e peças para imprimir</span></button>
   <div class="chips">
     <span class="chip num" id="chip-motor">OpenSCAD: carregando</span>
     <span class="chip num" id="chip-ia">Claude: verificando</span>
@@ -334,7 +334,7 @@ details > *:not(summary) { margin-top: 10px; }
 
 <main class="inicio" id="tela-inicio">
   <h1>O que vamos fazer?</h1>
-  <p>Dois caminhos separados. Os dois terminam num STL para abrir no Fatiador.</p>
+  <p>Dois caminhos separados. Os dois terminam num STL para abrir no fatiador da Snapmaker U1.</p>
   <div class="modos">
     <button class="modo" id="ir-ideias">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6a13 13 0 0 0-7.6 23.6c1.6 1.2 2.6 3 2.6 5V36h10v-1.4c0-2 1-3.8 2.6-5A13 13 0 0 0 24 6Z"/><path d="M19 41h10"/><path d="M24 14v8M20 18h8"/></svg>
@@ -470,7 +470,7 @@ details > *:not(summary) { margin-top: 10px; }
       <label class="lbl" for="nome-arq">Nome do arquivo</label>
       <input type="text" id="nome-arq" value="">
       <div class="actions"><button class="btn primary" id="btn-baixar">Baixar .zip com o STL</button></div>
-      <p class="hint">Aqui o app só salva .zip. Dentro vão o <b>.stl</b> e o <b>.scad</b> (o código, para editar depois). No Fatiador, abra o .zip direto; ou toque nele no app Arquivos para extrair o .stl.</p>
+      <p class="hint">Aqui o app só salva .zip. Dentro vão o <b>.stl</b> e o <b>.scad</b> (o código, para editar depois). Toque nele no app Arquivos para extrair o .stl e abra no fatiador.</p>
       <p class="status" id="baixar-status"></p>
     </article>
   </section>
@@ -592,11 +592,11 @@ details > *:not(summary) { margin-top: 10px; }
       <article class="card" id="card-kit">
         <h2>Kit <span class="aside" id="kit-resumo"></span></h2>
         <table class="kit-tab" id="kit-tab"></table>
-        <p class="hint">Tempo e filamento são estimativas (±20%) a partir do volume e da área de cada peça com o seu perfil. O Fatiador dá o valor certo.</p>
+        <p class="hint">O filamento é uma estimativa (±20%) a partir do volume e da área de cada peça. O tempo de impressão e o valor certo do filamento saem do fatiador.</p>
         <span class="lbl">Cuidados de uso</span>
         <ul class="cuidados" id="kit-cuidados"></ul>
         <div class="actions"><button class="btn primary" id="btn-baixar-kit" disabled>Baixar o kit (.zip)</button></div>
-        <p class="hint">O .zip leva o .stl e o .scad de cada peça e um LEIA-ME com os cuidados. O Fatiador abre a primeira peça do .zip; para as outras, extraia o .zip no app Arquivos ou use “Baixar” em cada linha.</p>
+        <p class="hint">O .zip leva o .stl e o .scad de cada peça e um LEIA-ME com os cuidados. Extraia o .zip no app Arquivos para ter cada .stl, ou use “Baixar” em cada linha.</p>
         <p class="status" id="kit-status"></p>
       </article>
     </div>
@@ -658,7 +658,7 @@ self.onmessage = (ev) => {
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
-const BED = { x: 220, y: 220, z: 250 };
+const BED = { x: 270, y: 270, z: 270 };
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function fmt(n, d = 1) { return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -902,8 +902,8 @@ function mostrarChecks(a) {
     box.append(d);
   };
   const cabe = a.size[0] <= BED.x && a.size[1] <= BED.y && a.size[2] <= BED.z;
-  add(cabe ? 'ok' : 'bad', cabe ? 'Cabe na mesa' : 'Não cabe na mesa', fmtDim(a.size) + ' (máx. 220 × 220 × 250)');
-  if (Math.abs(a.min[2]) > 0.01) add('warn', 'Não começa em z = 0', 'A base está em z = ' + fmt(a.min[2], 2) + ' mm. O Fatiador assenta na mesa, mas confira a orientação.');
+  add(cabe ? 'ok' : 'bad', cabe ? 'Cabe na mesa' : 'Não cabe na mesa', fmtDim(a.size) + ' (máx. 270 × 270 × 270)');
+  if (Math.abs(a.min[2]) > 0.01) add('warn', 'Não começa em z = 0', 'A base está em z = ' + fmt(a.min[2], 2) + ' mm. O fatiador assenta na mesa, mas confira a orientação.');
   else if (a.bedA < 25) add('warn', 'Pouca área na mesa', Math.round(a.bedA) + ' mm² apoiados: risco de soltar. Use borda (brim) ou mude a orientação.');
   else add('ok', 'Apoiada na mesa', Math.round(a.bedA) + ' mm² de contato');
   if (a.parts != null) add(a.parts === 1 ? 'ok' : 'warn', a.parts === 1 ? 'Uma peça só' : a.parts + ' partes separadas', a.parts === 1 ? 'Tudo ligado' : 'Confira se era para sair em partes');
@@ -1426,7 +1426,7 @@ function atualizarBotoes() {
 const REGRAS = `Você projeta peças para impressão 3D em OpenSCAD, com qualidade de projetista experiente.
 
 IMPRESSORA
-Creality Ender-3 V3 SE, bico de 0,4 mm, PLA, camadas de 0,2 mm, área útil de 220 × 220 × 250 mm. As paredes saem com linhas de 0,42 a 0,45 mm.
+Snapmaker U1 (CoreXY, Klipper, quatro cabeças com bico de 0,4 mm), PLA, camadas de 0,2 mm, área útil de 270 × 270 × 270 mm. As paredes saem com linhas de 0,42 a 0,45 mm. Modele cada peça como um sólido de um material só, a não ser que o pedido peça outra coisa.
 
 REGRAS DE PROJETO PARA FDM
 - Medidas em mm. Respeite exatamente as medidas do pedido; quando faltar uma, escolha um valor comum para esse tipo de peça.
@@ -2038,7 +2038,7 @@ async function baixar() {
   try {
     const blob = await zipar([{ nome: base + '.stl', data: new Uint8Array(S.stl) }, { nome: base + '.scad', data: new TextEncoder().encode(S.codigo) }]);
     await downloads.save({ filename: base + '.zip', data: blob });
-    st.textContent = 'Salvo: ' + base + '.zip. No Fatiador, toque em Abrir modelo e escolha esse arquivo.';
+    st.textContent = 'Salvo: ' + base + '.zip. Toque nele no app Arquivos para extrair o .stl e abra no fatiador.';
     agendarSalvar(0);
   } catch (e) {
     const c = e && e.code;
@@ -2262,7 +2262,7 @@ function fotosIA() {
 
 /* ---------- Textos para a IA ---------- */
 const PAPEL = 'Você ajuda a pensar em objetos úteis para imprimir em 3D para uma situação real, com olhar de designer de produto: primeiro a utilidade, depois uma estética agradável.';
-const IMPRESSORA = 'IMPRESSORA\nCreality Ender-3 V3 SE, bico de 0,4 mm, camadas de 0,2 mm, área útil de 220 × 220 × 250 mm. Imprime melhor peças sem suporte, com uma face plana grande na mesa.';
+const IMPRESSORA = 'IMPRESSORA\nSnapmaker U1 (CoreXY, quatro cabeças com bico de 0,4 mm), camadas de 0,2 mm, área útil de 270 × 270 × 270 mm. Imprime melhor peças sem suporte, com uma face plana grande na mesa.';
 function respostasTexto() {
   const linhas = [];
   PJ.rodadas.forEach((r) => (r.perguntas || []).forEach((q, i) => {
@@ -2754,7 +2754,7 @@ function atualizarListaPecas() {
     const est = el('span', 'estado ' + (P.estado === 'gerando' || P.estado === 'acabando' ? 'run' : P.estado), ESTADO_TXT[P.estado] || P.estado);
     li.append(mini, info, est);
     const l2 = el('span', 'linha2 num');
-    if (P.analise) { const e = estimar(P.analise); l2.textContent = fmtDim(P.analise.size) + ' · ' + fmtTempo(e.min) + ' · ' + fmt(e.g, 0) + ' g'; }
+    if (P.analise) { const e = estimar(P.analise); l2.textContent = fmtDim(P.analise.size) + ' · ≈ ' + fmt(e.g, 0) + ' g'; }
     else l2.textContent = P.estado === 'erro' ? 'sem modelo' : P.codigo ? 'compilando…' : '';
     li.append(l2);
     const kit = el('label', 'kit'), cb = el('input'); cb.type = 'checkbox'; cb.checked = P.noKit;
@@ -2868,35 +2868,32 @@ async function restaurar(P, base) {
 }
 
 /* ---------- Kit ---------- */
-// Estimativa calibrada com o motor do Fatiador e o perfil do Rodrigo (13 peças, de 5 a 260 min:
-// tempo dentro de ±15%, o Benchy 18% abaixo; filamento dentro de ±10%).
+// Filamento estimado pela geometria (casca de 3 paredes, topo e fundo, 15% de preenchimento, PLA 1,24 g/cm³).
+// Calibrado em 13 peças com o perfil antigo (±10%); a U1 usa paredes e preenchimento parecidos, daí a folga de ±20%.
+// O tempo não é estimado: a conta antiga era da V3 SE, bem mais lenta que a U1.
 function estimar(a) {
-  const V = Math.abs(a.vol), A = a.area, cam = a.size[2] / 0.2;
+  const V = Math.abs(a.vol), A = a.area;
   const casca = Math.min(V, 0.85 * A), dentro = V - casca;
-  return { min: 4.12 * A / 1000 + 0.261 * dentro / 1000 + 0.0654 * cam, g: 1.24e-3 * (casca + 0.18 * dentro) };
-}
-function fmtTempo(min) {
-  const m = Math.max(1, Math.round(min / 5) * 5);
-  return m < 60 ? '≈ ' + m + ' min' : '≈ ' + Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+  return { g: 1.24e-3 * (casca + 0.18 * dentro) };
 }
 function pecasDoKit() { return PJ ? PJ.pecas.filter((P) => P.noKit && (P.estado === 'base' || P.estado === 'acabada') && P.codigo) : []; }
 function mostrarKit() {
   if (!PJ) return;
   const kit = pecasDoKit(), tab = $('kit-tab'); tab.innerHTML = '';
   const th = el('thead'), tr = el('tr');
-  [['Peça', ''], ['Medidas (mm)', ''], ['Tempo', 'num'], ['PLA', 'num'], ['', '']].forEach(([t, c]) => tr.append(el('th', c, t)));
+  [['Peça', ''], ['Medidas (mm)', ''], ['PLA', 'num'], ['', '']].forEach(([t, c]) => tr.append(el('th', c, t)));
   th.append(tr); tab.append(th);
-  const tb = el('tbody'); let tm = 0, tg = 0;
+  const tb = el('tbody'); let tg = 0;
   kit.forEach((P) => {
     const r = el('tr'), e = P.analise ? estimar(P.analise) : null;
-    if (e) { tm += e.min; tg += e.g; }
+    if (e) tg += e.g;
     r.append(el('td', null, P.titulo + (P.estado === 'acabada' ? '' : ' (base)')), el('td', 'num', P.analise ? P.analise.size.map((v) => fmt(v, 0)).join(' × ') : '…'),
-      el('td', 'num', e ? fmtTempo(e.min) : '…'), el('td', 'num', e ? fmt(e.g, 0) + ' g' : '…'));
+      el('td', 'num', e ? '≈ ' + fmt(e.g, 0) + ' g' : '…'));
     const b = el('button', 'btn ghost', 'Baixar'); b.addEventListener('click', () => baixarPeca(P));
     const td = el('td'); td.append(b); r.append(td); tb.append(r);
   });
   tab.append(tb);
-  if (kit.length > 1) { const tf = el('tfoot'), r = el('tr'); r.append(el('td', null, 'Total'), el('td'), el('td', 'num', fmtTempo(tm)), el('td', 'num', fmt(tg, 0) + ' g'), el('td')); tf.append(r); tab.append(tf); }
+  if (kit.length > 1) { const tf = el('tfoot'), r = el('tr'); r.append(el('td', null, 'Total'), el('td'), el('td', 'num', '≈ ' + fmt(tg, 0) + ' g'), el('td')); tf.append(r); tab.append(tf); }
   $('kit-resumo').textContent = kit.length ? (kit.length === 1 ? '1 peça' : kit.length + ' peças') : 'vazio';
   const ul = $('kit-cuidados'); ul.innerHTML = '';
   cuidadosDoKit(kit).forEach((c) => ul.append(el('li', null, c)));
@@ -2929,21 +2926,21 @@ function erroDownload(e) {
   return c === 'declined' ? 'Download cancelado.' : c === 'rate_limited' ? 'Já há um download aberto. Tente de novo em instantes.' : 'Não foi possível salvar aqui (' + (c || 'erro') + ').';
 }
 function leiaMe(kit, nomes) {
-  const L = [PJ.titulo || 'Projeto', 'Gerado pelo Modelador V3 SE em ' + new Date().toLocaleDateString('pt-BR') + '.', '', 'Situação:', PJ.situacao, ''];
-  let tm = 0, tg = 0;
+  const L = [PJ.titulo || 'Projeto', 'Gerado pelo Modelador U1 (Snapmaker U1) em ' + new Date().toLocaleDateString('pt-BR') + '.', '', 'Situação:', PJ.situacao, ''];
+  let tg = 0;
   L.push('Peças (' + kit.length + '):');
   kit.forEach((P, k) => {
-    const e = estimar(P.analise); tm += e.min; tg += e.g;
+    const e = estimar(P.analise); tg += e.g;
     L.push((k + 1) + '. ' + P.titulo + ' (' + nomes[k] + '.stl)' + (P.estado === 'acabada' ? '' : ' — sem acabamento'));
-    L.push('   ' + fmtDim(P.analise.size) + ' · ' + fmtTempo(e.min) + ' · ' + fmt(e.g, 0) + ' g de PLA');
+    L.push('   ' + fmtDim(P.analise.size) + ' · ≈ ' + fmt(e.g, 0) + ' g de PLA');
     if (P.ideia) { if (P.ideia.problema) L.push('   Para: ' + P.ideia.problema); if (P.ideia.como_usa) L.push('   Uso: ' + P.ideia.como_usa); (P.ideia.riscos || []).forEach((r) => L.push('   Cuidado: ' + r)); }
     if (P.notas) P.notas.split('\n').forEach((n) => L.push('   Nota: ' + n));
   });
-  L.push('', 'Total: ' + fmtTempo(tm) + ' de impressão, ' + fmt(tg, 0) + ' g de PLA (estimativas, ±20%; o Fatiador dá o valor certo).');
+  L.push('', 'Total: ≈ ' + fmt(tg, 0) + ' g de PLA (estimativa, ±20%; o tempo e o valor certo saem do fatiador).');
   const rs = (PJ.entendimento && PJ.entendimento.restricoes) || [];
   if (rs.length) { L.push('', 'Cuidados com o PLA nesta situação:'); rs.forEach((r) => L.push('- ' + r.texto)); }
   if (PJ.evitar.length) { L.push('', 'Parecem boas ideias, mas não valem em PLA aqui:'); PJ.evitar.forEach((x) => L.push('- ' + x.item + (x.porque ? ': ' + x.porque : ''))); }
-  L.push('', 'O Fatiador abre a primeira peça do .zip. Para as outras, extraia o .zip no app Arquivos e abra cada .stl. O .scad de cada peça abre no Modelador (Já tenho o código OpenSCAD).');
+  L.push('', 'Extraia o .zip no app Arquivos e abra cada .stl no fatiador da Snapmaker U1. O .scad de cada peça abre no Modelador (Já tenho o código OpenSCAD).');
   return L.join('\n') + '\n';
 }
 async function baixarKit() {

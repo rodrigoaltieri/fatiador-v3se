@@ -1,4 +1,4 @@
-// Teste do modo Ideias do Modelador V3 SE no Chromium, com o Claude, o banco da conta (db),
+// Teste do modo Ideias do Modelador U1 no Chromium, com o Claude, o banco da conta (db),
 // o usuário e os downloads simulados. Usa o mesmo servidor e os mesmos pacotes do tests/modelador.js:
 //   python3 -m http.server 8765 &
 //   node tests/modelador.js   (na primeira vez, baixa os pacotes do OpenSCAD para tests/out/cdn-npm)
@@ -202,7 +202,7 @@ async function semRolagem(page, w, rot) { const l = await page.evaluate(() => do
   confere(!(await chamadas(page, 'conferir')).length, 'modelos base sem a conferência das vistas (fica para o acabamento)');
   confere((await page.locator('#lista-pecas .peca .mini img').count()) === 2, 'miniaturas das duas peças');
   const linha = await page.textContent('#lista-pecas .peca .linha2');
-  confere(/mm · ≈ \d+ (min|h)/.test(linha) && / g$/.test(linha), 'medidas, tempo e filamento na lista: ' + linha);
+  confere(/mm · ≈ \d+ g$/.test(linha), 'medidas e filamento na lista: ' + linha);
   confere((await page.locator('#kit-tab tbody tr').count()) === 2, 'kit com as duas peças');
   await page.screenshot({ path: path.join(OUT, 'ideias_4_modelos.png'), fullPage: true });
   // Abrir a outra peça e mexer num parâmetro

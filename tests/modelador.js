@@ -1,4 +1,4 @@
-// Teste do Modelador V3 SE no Chromium, com o Claude e os downloads simulados.
+// Teste do Modelador U1 no Chromium, com o Claude e os downloads simulados.
 // O OpenSCAD vem do jsDelivr no artefato; aqui o teste baixa os mesmos pacotes pelo npm
 // (npm confere a integridade) e os serve localmente. Antes, um servidor na raiz do repositório:
 //   python3 -m http.server 8765 &

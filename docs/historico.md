@@ -83,3 +83,8 @@
 - O que entrou de propósito: cuidados com o PLA levantados na análise (amolece a 55–60 °C no carro, areia trava encaixe, comida); perguntas pedem as medidas reais (paquímetro); esboço conceitual mostra a peça em uso; modelos base rápidos (2 compilações, sem conferir as vistas) e conferência completa só no acabamento; estilo do conjunto escolhido antes e aplicado só no acabamento, com as medidas do grupo "Medidas funcionais" travadas pela página; kit com LEIA-ME de cuidados.
 - Estimativa de tempo e filamento por peça a partir de volume, área e altura, calibrada com o motor v16 e o perfil do Rodrigo em 13 peças de 5 a 260 min (cubo, cilindro, esfera, placa, caixas, bloco, gancho, tubo, Benchy…): tempo dentro de ±15% (Benchy 18% abaixo), filamento dentro de ±10%.
 - Testado no Chromium com o Claude simulado (`tests/ideias.js`, 46 conferências) e o modo Modelar sem regressão (`tests/modelador.js`). Falta o primeiro projeto de verdade no iPad.
+
+## Modelador passa para a Snapmaker U1 (28/11/2026)
+
+- O Rodrigo comprou uma Snapmaker U1 e não usa mais a V3 SE para o Modelador. O artefato virou "Modelador U1": área útil 270 × 270 × 270 mm, impressora descrita para a IA como CoreXY com quatro cabeças de 0,4 mm, cada peça modelada como um sólido de um material só.
+- Tirada a estimativa de tempo por peça (calibrada com a V3 SE, bem mais lenta); ficou o filamento. Textos que mandavam abrir o `.zip` no Fatiador agora mandam extrair o `.stl` no app Arquivos.
