@@ -2061,6 +2061,9 @@ async function iniciarConta() {
   iniciarContaIdeias(db, uid);
   conta.col.orderBy('atualizado', 'desc').limit(60).onSnapshot((snap) => { conta.docs = snap.docs; mostrarGuardados(); }, () => { $('guardados-vazio').textContent = 'Não consegui ler os modelos guardados agora.'; });
 }
+// O banco entrega os documentos congelados (só leitura). A página altera o que abre (ajustes,
+// código, ideias), então trabalha sempre numa cópia.
+function dadosDoc(d) { const x = d && d.data ? d.data() : null; return x ? JSON.parse(JSON.stringify(x)) : {}; }
 function agendarSalvar(ms = 2500) {
   if (S.tipo === 'peca') { agendarSalvarPeca(S, ms); return; }
   if (S !== SM) return;
@@ -2084,7 +2087,7 @@ function mostrarGuardados() {
   $('guardados-vazio').hidden = conta.docs.length > 0;
   $('btn-guardados').textContent = 'Guardados (' + conta.docs.length + ')';
   conta.docs.forEach((d) => {
-    const x = d.data() || {}, li = el('li'), info = el('div');
+    const x = dadosDoc(d), li = el('li'), info = el('div');
     const quando = x.atualizado ? new Date(x.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
     info.append(el('b', null, String(x.titulo || 'Modelo')), el('span', null, quando + ' · ' + (ORIGEM_TXT[x.origem] || '')));
     const abrir = el('button', 'btn', 'Abrir'), apagar = el('button', 'btn ghost', 'Apagar');
@@ -3028,7 +3031,7 @@ function mostrarRecentes() {
   const ul = $('lista-projetos'); ul.innerHTML = '';
   $('recentes').hidden = !contaI.docs.length;
   contaI.docs.forEach((d) => {
-    const x = d.data() || {}, li = el('li'), info = el('div');
+    const x = dadosDoc(d), li = el('li'), info = el('div');
     const quando = x.atualizado ? new Date(x.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
     info.append(el('b', null, String(x.titulo || 'Projeto')), el('span', null, quando + ' · ' + (ETAPA_TXT[x.etapa] || '') + (x.npecas ? ' · ' + x.npecas + ' peça(s)' : '')));
     const abrir = el('button', 'btn', 'Abrir'), apagar = el('button', 'btn ghost', 'Apagar');
@@ -3059,7 +3062,7 @@ async function abrirProjeto(id, x) {
   try {
     const ps = await colPecas(id).get();
     PJ.pecas = ps.docs.map((d) => {
-      const y = d.data() || {}, i = PJ.ideias.find((k) => k.id === y.ideiaId);
+      const y = dadosDoc(d), i = PJ.ideias.find((k) => k.id === y.ideiaId);
       const P = novaPeca(i || normIdeiaGuardada(y.ideia || { titulo: y.titulo }));
       Object.assign(P, { id: d.id, ideiaId: y.ideiaId, ideia: y.ideia || P.ideia, titulo: y.titulo || P.titulo, esboco: typeof y.esboco === 'string' ? limparSVG(y.esboco) : null, spec: y.spec || P.spec,
         codigo: String(y.codigo || ''), codigoBase: String(y.codigoBase || ''), notas: y.notas || '', ajustes: y.ajustes || {}, editadoAMao: !!y.editadoAMao,

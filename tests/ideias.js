@@ -83,7 +83,9 @@ function simula(semente) {
   const store = window.__dbStore = semente ? JSON.parse(semente) : {};
   const ouvintes = [];
   const avisa = () => setTimeout(() => ouvintes.forEach((f) => f()), 0);
-  const snap = (p) => { const d = store[p]; return { id: p.split('/').pop(), exists: !!d, data: () => (d ? JSON.parse(JSON.stringify(d)) : undefined) }; };
+  // Como a capacidade db de verdade: o que data() devolve vem congelado.
+  const congela = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(congela); Object.freeze(o); } return o; };
+  const snap = (p) => { const d = store[p]; return { id: p.split('/').pop(), exists: !!d, data: () => (d ? congela(JSON.parse(JSON.stringify(d))) : undefined) }; };
   const docRef = (p) => ({ id: p.split('/').pop(), get: async () => snap(p), set: async (d) => { store[p] = JSON.parse(JSON.stringify(d)); avisa(); },
     update: async (d) => { store[p] = Object.assign(store[p] || {}, JSON.parse(JSON.stringify(d))); avisa(); }, delete: async () => { delete store[p]; avisa(); } });
   const collection = (c) => {
